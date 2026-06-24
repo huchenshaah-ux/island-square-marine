@@ -1,0 +1,16 @@
+{
+  "name": "Island Square Marine",
+  "short_name": "Island Square",
+  "description": "Premium custom boat builders for the Indian Ocean",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08111F",
+  "theme_color": "#0F4C81",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

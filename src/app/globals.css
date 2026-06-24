@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #08111f;
+  --color-ocean: #0f4c81;
+  --color-ocean-light: #1a6bb5;
+  --color-teak: #d4a15d;
+  --color-teak-light: #e8c48a;
+  --color-mist: #a0aec0;
+  --color-foam: #f4f8fb;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-foam text-navy antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-teak to-teak-light bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .wave-divider {
+    background: linear-gradient(180deg, transparent, rgba(15, 76, 129, 0.08));
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(8, 17, 31, 0.92) 0%,
+    rgba(15, 76, 129, 0.75) 50%,
+    rgba(8, 17, 31, 0.85) 100%
+  );
+}
+
+.card-hover {
+  @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-ocean/20;
+}
