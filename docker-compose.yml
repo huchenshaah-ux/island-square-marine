@@ -1,0 +1,46 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: isb-app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+      - ./storage:/var/www/html/storage
+    depends_on:
+      - db
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - DB_HOST=db
+      - DB_DATABASE=island_square_boats
+      - DB_USERNAME=isb_user
+      - DB_PASSWORD=isb_secret
+
+  db:
+    image: mysql:8.0
+    container_name: isb-db
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: island_square_boats
+      MYSQL_USER: isb_user
+      MYSQL_PASSWORD: isb_secret
+      MYSQL_ROOT_PASSWORD: root_secret
+    volumes:
+      - isb_mysql_data:/var/lib/mysql
+
+  mailpit:
+    image: axllent/mailpit
+    container_name: isb-mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+volumes:
+  isb_mysql_data:
